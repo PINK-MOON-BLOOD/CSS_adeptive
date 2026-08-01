@@ -1,0 +1,523 @@
+* *::before *::after{
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+}
+:root {
+/* ==========================================
+     ФЛЮЇДНА СІТКА ВІДСТУПІВ (SPACING SCALE)
+     Діапазон в'юпорту: 375px -> 1440px
+     Базовий розмір (1rem): 16px
+     ========================================== */
+
+  /* 3XS: 4px -> 4px (Фіксований мікро-відступ) */
+  --space-3xs: 0.25rem;
+
+  /* 2XS: 8px -> 10px (Мінімальний флюїдний) */
+  --space-2xs: clamp(0.5rem, 0.46rem + 0.19vw, 0.625rem);
+
+  /* XS: 12px -> 16px (Дрібні елементи, відступи у кнопках, іконки) */
+  --space-xs: clamp(0.75rem, 0.66rem + 0.38vw, 1rem);
+
+  /* SM: 16px -> 24px (Компактний gap між елементами, картками) */
+  --space-sm: clamp(1rem, 0.82rem + 0.75vw, 1.5rem);
+
+  /* MD: 24px -> 40px (Основний gap між блоками, внутрішній padding карток) */
+  --space-md: clamp(1.5rem, 1.15rem + 1.5vw, 2.5rem);
+
+  /* LG: 32px -> 56px (Великі відступи між секціями на мобільному/планшеті) */
+  --space-lg: clamp(2rem, 1.47rem + 2.25vw, 3.5rem);
+
+  /* XL: 48px -> 80px (Стандартний padding для секцій) */
+  --space-xl: clamp(3rem, 2.3rem + 3vw, 5rem);
+
+  /* 2XL: 64px -> 112px (Гігантський padding для Hero-секцій та великих блоків) */
+  --space-2xl: clamp(4rem, 2.94rem + 4.51vw, 7rem);
+
+  /* ==========================================
+     СКЛАДЕНІ ПАРИ (PAIRINGS)
+     Використовуються, коли треба поєднати два кроки
+     ========================================== */
+  
+  /* Зміщення від SM до MD: 16px -> 40px */
+  --space-sm-md: clamp(1rem, 0.47rem + 2.25vw, 2.5rem);
+
+  /* Зміщення від MD to XL: 24px -> 80px */
+  --space-md-xl: clamp(1.5rem, 0.27rem + 5.26vw, 5rem);
+
+  /* H1 / Display: 32px -> 56px */
+  --font-h1: clamp(2rem, 1.47rem + 2.25vw, 3.5rem);
+
+  /* H2: 26px -> 40px */
+  --font-h2: clamp(1.625rem, 1.3rem + 1.31vw, 2.5rem);
+
+  /* H3: 22px -> 28px */
+  --font-h3: clamp(1.375rem, 1.23rem + 0.56vw, 1.75rem);
+
+  /* H4: 18px -> 22px */
+  --font-h4: clamp(1.125rem, 1.03rem + 0.38vw, 1.375rem);
+
+  /* Body (Основний текст): 16px -> 18px */
+  --font-body: clamp(1rem, 0.95rem + 0.19vw, 1.125rem);
+
+  /* Small / Caption: 13px -> 14px */
+  --font-small: clamp(0.8125rem, 0.79rem + 0.09vw, 0.875rem);
+}
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+}
+.header{
+   display: flex;
+   justify-content: space-around;
+   align-items: center;
+  padding: 0 20px;
+  flex-wrap: wrap;
+}
+img{
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+.burger-icon, .menu-toggle{
+     display: none;
+}
+.menu-toggle:checked ~ .nav{
+    display: block;
+}
+.logo{
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+.nav{
+    max-width: 800px;
+    
+    
+}
+.nav-list{
+    display: flex;
+    gap: 2rem;
+
+}
+.header-actions{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+   
+}
+ .nav-list > li{
+    list-style-type: none;
+ }
+ .nav-list a{
+    text-decoration: none;
+    color: black;
+    transition: color 0.2s ease-in-out ;
+ }
+  .nav-list a:hover{
+    color:blue;
+ }
+ .btn{
+   display: inline-block;
+   flex-wrap: wrap;
+    text-align: center;
+    border-radius: 5px;
+    border: none;
+    background-color: black;
+    color: aliceblue;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+
+ }
+ .btn-outline{
+   margin-top: 15px;
+ }
+  .btn-secondary:hover{
+    background-color: rgb(111, 111, 111);
+    color: rgb(21, 18, 18);
+ }
+  .btn-primary:hover{
+     background-color: rgb(111, 111, 111);
+    color: rgb(21, 18, 18);
+ }
+ .hero{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+ }
+ .hero-content{
+    margin: var(--space-md);
+ }
+ .hero-title, .hero-desc{
+    margin: var(--space-md);
+ }
+ .hero-buttons a{
+    text-decoration: none;
+    text-align: center;
+ }
+ .hero-buttons {
+    text-decoration: none;
+    text-align: center;
+ }
+ .hero-media img{
+    /* margin-top: 2rem; */
+    aspect-ratio: 16/9;
+    width: 100%;
+    border-radius: 5px;
+ }
+
+
+ .card-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+    gap: var(--space-sm);
+  
+ }
+ .card{
+   display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+ }
+ .card-img{
+    aspect-ratio: 16/9;
+    width: 100%;
+ }
+ .card-body{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+ }
+
+ .btn-card{
+  margin-top: auto;
+ }
+
+ .btn-card:hover{
+      background-color: rgb(111, 111, 111);
+    color: rgb(21, 18, 18);
+ }
+ 
+  .card-container-box{
+   container-type: inline-size;
+   container-name: card;
+  }
+  .adaptive-card{
+   display: flex;
+   flex-direction: column;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .adaptive-card-img{
+   width: 100%;
+   object-fit: cover;
+   aspect-ratio: 4 / 3;
+  }
+  .adaptive-card-body{
+   display: flex;
+   flex-direction: column;
+     padding: 20px;  
+  }
+  .adaptive-card-body .btn {
+    margin-top: auto;
+}
+.layout-split{
+   display: grid;
+   grid-template-columns: 280px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+.sidebar{
+     display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.main-content{
+    min-width: 0;
+}
+.post-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 16px;
+}
+/* Базові стилі для обгортки та таблиці */
+.table-wrapper {
+  width: 100%;
+}
+
+.responsive-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.responsive-table th,
+.responsive-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+
+.responsive-form{
+   max-width: 800px;
+   margin: 0 auto;
+   display: flex;
+   flex-direction: column;
+   gap: 16px;
+}
+.form-group{
+   display: flex;
+   flex-direction: column;
+}
+.form-group label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Спільні стилі для інпутів (Touch Targets) */
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 12px 14px; /* Зручні відступи для тапу */
+  font-size: 16px; /* Запобігає авто-зуму на iOS */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #0066cc;
+}
+
+/* Багатоколонкові ряди (Mobile-First: за замовчуванням 1 колонка) */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.media-grid{
+   display: grid;
+   grid-template-columns: 1fr;
+   gap: 24px;
+}
+/* Контейнер відео із збереженням пропорцій 16:9 */
+.video-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.video-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+/* Контейнер адаптивного зображення */
+.picture-container {
+  width: 100%;
+}
+
+.responsive-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Заповнює блок без викривлення пропорцій */
+  border-radius: 8px;
+  display: block;
+}
+.footer{
+   background-color: #1a1a1a;
+  color: #fff;
+  padding: 40px 20px 20px;
+  margin-top: 40px;
+}
+.footer-grid{
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+   gap: 30px;
+   
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.footer-title {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.footer-text {
+  font-size: 14px;
+  color: #aaa;
+  line-height: 1.5;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a,
+.social-icon {
+  color: #aaa;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover,
+.social-icon:hover {
+  color: #fff;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Нижня частина футера з авторськими правами */
+.footer-bottom {
+  border-top: 1px solid #333;
+  margin-top: 40px;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #777;
+}
+@media (min-width:768px) {
+   .media-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* ==========================================
+   АДАПТИВНІСТЬ ДЛЯ МОБІЛЬНИХ (до 768px)
+   ========================================== */
+   @media (min-width: 600px) {
+  /* Ряд з двох рівних колонок (50 / 50) */
+  .form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Ряд з трьох рівних колонок (33 / 33 / 33) */
+  .form-row-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  /* Приховуємо заголовок таблиці */
+  .responsive-table thead {
+    display: none;
+  }
+
+  /* Перетворюємо елементи таблиці на блочні */
+  .responsive-table,
+  .responsive-table tbody,
+  .responsive-table tr,
+  .responsive-table td {
+    display: block;
+    width: 100%;
+  }
+
+  /* Оформлюємо кожен рядок як окрему картку */
+  .responsive-table tr {
+    margin-bottom: 15px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 8px 16px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  /* Налаштовуємо вигляд кожної комірки */
+  .responsive-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    text-align: right;
+  }
+
+  .responsive-table td:last-child {
+    border-bottom: none; /* Прибираємо лінію під останньою коміркою */
+  }
+
+  /* Виводимо назву колонки з data-label перед вмістом */
+  .responsive-table td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    text-align: left;
+    padding-right: 15px;
+    color: #555;
+  }
+}
+ @media (max-width:768px) {
+    .layout-split{
+        grid-template-columns:1fr;
+    }
+    .nav{
+        display: none;
+        width:100%;
+    }
+    .burger-icon{
+        display:flex;
+        flex-direction:column;
+        gap:5px;
+        cursor:pointer;
+    }
+
+    .burger-icon span{
+        width:30px;
+        height:3px;
+        background:rgb(0, 0, 0);
+    }
+    .nav-list{
+        flex-direction: column;
+        align-items: center;
+        padding:20px 0;
+    }
+    .header{
+        flex-wrap: wrap;
+    }
+       .header-actions{
+        width:100%;
+        justify-content:center;
+        margin-top:15px;
+    }
+ }
+ @media (min-width: 900px) {
+     .card-wide {
+        grid-column: span 2;
+    } 
+}
+@container card (max-width: 600px){
+   .adaptive-card{
+      flex-direction: row;
+   }
+    .adaptive-card-img{
+   width: 40%;
+   aspect-ratio: auto;
+        height: auto;
+  }
+  .adaptive-card-body{
+      width: 60%;
+  }
+}

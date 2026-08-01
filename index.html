@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тренування адаптивної верстки</title>
+  <style>
+    /* --------------------------------------------------
+       1. СКИДАННЯ СТИЛІВ ТА ЗМІННІ (CSS Variables)
+       -------------------------------------------------- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --accent: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+
+     --font-p: 1rem; /* 16px */
+    /* h6: 19.2px -> 20px */
+    --font-h6: clamp(1.2rem, 1.17rem + 0.08vw, 1.25rem);
+    /* h5: 23px -> 25px */
+    --font-h5: clamp(1.44rem, 1.39rem + 0.21vw, 1.56rem);
+    /* h4: 27.6px -> 31.25px */
+    --font-h4: clamp(1.72rem, 1.6rem + 0.38vw, 1.95rem);
+    /* h3: 33.2px -> 39.06px */
+    --font-h3: clamp(2.07rem, 1.88rem + 0.61vw, 2.44rem);
+    /* h2: 39.8px -> 48.83px */
+    --font-h2: clamp(2.49rem, 2.19rem + 0.94vw, 3.05rem);
+    /* h1: 47.8px -> 61.04px */
+    --font-h1: clamp(2.99rem, 2.55rem + 1.38vw, 3.82rem);
+    }
+
+    /* p= 1rem
+    2. Приклад розрахунку системи типографікиСтворимо систему, де базовий текст p = 16px:
+    Мобільний ($W_{min} = 320\text{px}$): Шкала 1.200 (Minor Third)
+    Десктоп ($W_{max} = 1280\text{px}$): Шкала 1.250 (Major Third) */
+
+    
+    .title{
+      font-size: var(--font-h1);
+    }
+    .subtitle body{
+      font-size: var(--font-p);
+    }
+    header{
+    text-align: center;
+      padding: clamp(1rem,2vw + 1rem,3rem);
+      
+    }
+    body{
+     font-family: system-ui, -apple-system, sans-serif;
+     /* Сучасна адаптивна висота: займає весь екран без прокручування на мобільних */
+      min-height: 100dvh;
+
+     padding: clamp(1rem,2vw + 1rem,3rem);
+    }
+
+    img{
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+  
+    .gallery-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+      gap: clamp(1rem, 2vw, 2rem);
+      margin-inline: auto;
+    }
+    .card-wrapper{
+      container-type: inline-size;
+      container-name: card;
+    }
+   .card{
+
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+   }
+   .card-img{
+    aspect-ratio: 16 / 9;
+      width: 100%;
+   }
+   .card-content{
+    padding: clamp(1rem, 2vw, 1.5rem);
+    display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex-grow: 1;
+   }
+
+   .card-title {
+      font-size: 1.25rem;
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .btn {
+      margin-top: auto;
+      padding: 0.75rem 1rem;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    /* РЕАКЦІЯ НА РОЗМІР КОНТЕЙНЕРА (а не всього екрана!) */
+    /* Якщо сама картка має ширину більше 450px, вона стає горизонтальною */
+    @container card (min-width: 450px){
+      .card {
+        flex-direction: row;
+      }
+      .card-img {
+        width: 40%;
+        aspect-ratio: auto;
+      }
+      .card-content {
+        width: 60%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <h1 class="title">Адаптивна лабораторія</h1>
+    <p class="subtitle">Змінюй розмір вікна браузера, щоб побачити, як елементи плавно підлаштовуються без зламів.</p>
+  </header>
+
+  <main class="gallery-grid">
+    
+    <!-- Картка 1 -->
+    <div class="card-wrapper">
+      <article class="card">
+        <img class="card-img" src="https://picsum.photos/600/400?random=1" alt="Пейзаж 1">
+        <div class="card-content">
+          <h2 class="card-title">Флюїдний дизайн</h2>
+          <p class="card-desc">Ця картка використовує `clamp()` для шрифтів і відступів. Текст плавно зменшується та збільшується.</p>
+          <button class="btn">Читати далі</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Картка 2 -->
+    <div class="card-wrapper">
+      <article class="card">
+        <img class="card-img" src="https://picsum.photos/600/400?random=2" alt="Пейзаж 2">
+        <div class="card-content">
+          <h2 class="card-title">Grid Auto-fit</h2>
+          <p class="card-desc">Сітка сама визначає, скільки колонок вмістити. Тобі не потрібні @media для перенесення на новий рядок.</p>
+          <button class="btn">Читати далі</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Картка 3 (Розтягнута на два стовпчики, щоб продемонструвати Container Queries) -->
+    <div class="card-wrapper" style="grid-column: span min(2, 100%);">
+      <article class="card">
+        <img class="card-img" src="https://picsum.photos/600/400?random=3" alt="Пейзаж 3">
+        <div class="card-content">
+          <h2 class="card-title">Container Queries у дії</h2>
+          <p class="card-desc">Оскільки ця картка ширша за 450px (завдяки span 2), вона **автоматично** переключилася на горизонтальний макет за допомогою `@container`!</p>
+          <button class="btn">Читати далі</button>
+        </div>
+      </article>
+    </div>
+      <div class="card-wrapper" style="grid-column: span min(2, 100%);">
+      <article class="card">
+        <img class="card-img" src="https://picsum.photos/600/400?random=3" alt="Пейзаж 3">
+        <div class="card-content">
+          <h2 class="card-title">Container Queries у дії</h2>
+          <p class="card-desc">Оскільки ця картка ширша за 450px (завдяки span 2), вона **автоматично** переключилася на горизонтальний макет за допомогою `@container`!</p>
+          <button class="btn">Читати далі</button>
+        </div>
+      </article>
+    </div>  <div class="card-wrapper" style="grid-column: span min(2, 100%);">
+      <article class="card">
+        <img class="card-img" src="https://picsum.photos/600/400?random=3" alt="Пейзаж 3">
+        <div class="card-content">
+          <h2 class="card-title">Container Queries у дії</h2>
+          <p class="card-desc">Оскільки ця картка ширша за 450px (завдяки span 2), вона **автоматично** переключилася на горизонтальний макет за допомогою `@container`!</p>
+          <button class="btn">Читати далі</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+</body>
+</html>

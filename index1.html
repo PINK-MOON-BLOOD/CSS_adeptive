@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адаптивна лабораторія — HTML Шаблон</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       1. АДАПТИВНА ШАПКА (Header / Navigation)
+       Сценарії адаптації:
+       - Мобільне меню (бургер) vs Десктопне лінійне меню
+       - Логотип та дії (пошук/профіль) міняють розташування
+       ========================================== -->
+  <header class="header">
+    <a href="#" class="logo">AdaptiveLab</a>
+    
+    <!-- Перемикач для мобільного меню (CSS Burger trigger) -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="burger-icon" aria-label="Відкрити меню">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav class="nav">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="#fluid" class="nav-link">Типографіка</a></li>
+        <li class="nav-item"><a href="#grids" class="nav-link">Сітки</a></li>
+        <li class="nav-item"><a href="#sidebar-layout" class="nav-link">Сайдбар</a></li>
+        <li class="nav-item"><a href="#components" class="nav-link">Компоненти</a></li>
+        <li class="nav-item"><a href="#tables" class="nav-link">Таблиці</a></li>
+        <li class="nav-item"><a href="#forms" class="nav-link">Форми</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-secondary">Вхід</button>
+      <button type="button" class="btn btn-primary">Реєстрація</button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. HERO-СЕКЦІЯ ТА ФЛЮЇДНИЙ ТЕКСТ
+       Сценарії адаптації:
+       - Використання clamp() для заголовків та відступів
+       - Перехід від 1 колонки (текст поверх або під фото) до 2 колонок
+       ========================================== -->
+  <section id="fluid" class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Плавна та чутлива верстка сучасного сайту</h1>
+      <p class="hero-desc">
+        Цей блок демонструє флюїдний дизайн: текст і відступи мають плавно зменшуватися
+        або збільшуватися залежно від ширини екрана без зламу пропорцій.
+      </p>
+      <div class="hero-buttons">
+        <a href="#grids" class="btn btn-primary">Розпочати огляд</a>
+        <a href="#components" class="btn btn-outline">Дізнатися більше</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="https://picsum.photos/800/600?random=10" alt="Абстрактна ілюстрація" class="responsive-img">
+    </div>
+  </section>
+
+  <!-- ==========================================
+       3. АДАПТИВНІ СІТКИ (Grid Auto-fit / Auto-fill)
+       Сценарії адаптації:
+       - Автоматичний розрахунок колонок від 1 на мобільних до 3-4 на десктопах
+       - Окремі елементи можуть розтягуватися на 2 колонки (span)
+       ========================================== -->
+  <section id="grids" class="section1">
+    <h2 class="section-title">1. Автоматичні сітки (Auto-fit Grid)</h2>
+    <p class="section-subtitle">Сітка має сама визначати кількість колонок без жорстких брейкпоінтів.</p>
+
+    <div class="card-grid">
+      
+      <!-- Стандартна картка 1 -->
+      <article class="card">
+        <img class="card-img" src="https://picsum.photos/600/400?random=1" alt="Картка 1">
+        <div class="card-body">
+          <span class="card-tag">Категорія</span>
+          <h3 class="card-title">Стандартна картка</h3>
+          <p class="card-desc">Контент розтягується по висоті однакового ряду.</p>
+          <button class="btn btn-card">Читати</button>
+        </div>
+      </article>
+
+      <!-- Стандартна картка 2 -->
+      <article class="card">
+        <img class="card-img" src="https://picsum.photos/600/400?random=2" alt="Картка 2">
+        <div class="card-body">
+          <span class="card-tag">Категорія</span>
+          <h3 class="card-title">Короткий заголовок</h3>
+          <p class="card-desc">Кнопка внизу картки завжди має притискатися до низу за допомогою flexbox.</p>
+          <button class="btn btn-card">Читати</button>
+        </div>
+      </article>
+
+      <!-- Картка, яка може розтягуватися на 2 колонки на широких екранах -->
+      <article class="card card-wide">
+        <img class="card-img" src="https://picsum.photos/600/400?random=3" alt="Картка 3">
+        <div class="card-body">
+          <span class="card-tag">Акцент</span>
+          <h3 class="card-title">Розширена картка (Span 2)</h3>
+          <p class="card-desc">На великих екранах займає дві колонки сітки, на мобільних — 100% ширини.</p>
+          <button class="btn btn-card">Читати</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. CONTAINER QUERIES (Контейнерні компоненти)
+       Сценарії адаптації:
+       - Картка міняє макет з вертикального на горизонтальний
+         ЗАЛЕЖНО ВІД ШИРИНИ СВОГО БАТЬКІВСЬКОГО КОНТЕЙНЕРА, а не вікна браузера!
+       ========================================== -->
+  <section id="components" class="section">
+    <h2 class="section-title">2. Контейнерні запити (@container)</h2>
+    
+    <div class="container-demo-wrapper">
+      
+      <!-- Вузький контейнер (наприклад, для сайдбара) -->
+      <div class="card-container-box narrow-box">
+        <h4>Вузький батьківський блок</h4>
+        <article class="adaptive-card">
+          <img class="adaptive-card-img" src="https://picsum.photos/400/300?random=4" alt="Аватар">
+          <div class="adaptive-card-body">
+            <h3>Профіль користувача</h3>
+            <p>У вузькому контейнері картка повинна виглядати вертикальною.</p>
+            <button class="btn btn-primary">Підписатися</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Широкий контейнер (наприклад, для головної секції) -->
+      <div class="card-container-box wide-box">
+        <h4>Широкий батьківський блок</h4>
+        <article class="adaptive-card">
+          <img class="adaptive-card-img" src="https://picsum.photos/400/300?random=5" alt="Аватар">
+          <div class="adaptive-card-body">
+            <h3>Профіль користувача</h3>
+            <p>У широкому контейнері той самий компонент має автоматично стати горизонтальним!</p>
+            <button class="btn btn-primary">Підписатися</button>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       5. СМАКЕТ САЙДБАР + КОНТЕНТ (Holy Grail / Split layout)
+       Сценарії адаптації:
+       - Сайдбар збоку на десктопі, стає зверху/знизу або ховається на мобільному
+       ========================================== -->
+  <section id="sidebar-layout" class="section">
+    <h2 class="section-title">3. Двоколонковий макет (Sidebar + Content)</h2>
+
+    <div class="layout-split">
+      <!-- Адаптивний сайдбар / фільтри -->
+      <aside class="sidebar">
+        <div class="widget">
+          <h3 class="widget-title">Фільтри</h3>
+          <ul class="filter-list">
+            <li><label><input type="checkbox" checked> Всі товари</label></li>
+            <li><label><input type="checkbox"> Популярні</label></li>
+            <li><label><input type="checkbox"> Знижки</label></li>
+          </ul>
+        </div>
+        <div class="widget">
+          <h3 class="widget-title">Теги</h3>
+          <div class="tag-cloud">
+            <span class="tag">#html</span>
+            <span class="tag">#css</span>
+            <span class="tag">#grid</span>
+            <span class="tag">#flexbox</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Основна область -->
+      <main class="main-content">
+        <article class="post">
+          <h2>Заголовок основної статті</h2>
+          <p>Цей блок займає весь вільний простір, який залишає сайдбар. На мобільних пристроях сайдбар має згортатися або ставати над цим контентом.</p>
+          <div class="post-grid">
+            <div class="post-box">Мікро-блок 1</div>
+            <div class="post-box">Мікро-блок 2</div>
+          </div>
+        </article>
+      </main>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       6. АДАПТИВНІ ТАБЛИЦІ (Responsive Tables)
+       Сценарії адаптації:
+       - Горизонтальний скролл для великих таблиць
+       - АБО трансформація рядків у мобільні картки (через data-attributes)
+       ========================================== -->
+  <section id="tables" class="section">
+    <h2 class="section-title">4. Адаптивні таблиці</h2>
+    
+    <div class="table-wrapper">
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Продукт</th>
+            <th>Категорія</th>
+            <th>Ціна</th>
+            <th>Статус</th>
+            <th>Дія</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="ID">#001</td>
+            <td data-label="Продукт">MacBook Pro 16"</td>
+            <td data-label="Категорія">Ноутбуки</td>
+            <td data-label="Ціна">$2,499</td>
+            <td data-label="Статус"><span class="badge badge-success">В наявності</span></td>
+            <td data-label="Дія"><button class="btn btn-sm">Купити</button></td>
+          </tr>
+          <tr>
+            <td data-label="ID">#002</td>
+            <td data-label="Продукт">iPad Air</td>
+            <td data-label="Категорія">Планшети</td>
+            <td data-label="Ціна">$599</td>
+            <td data-label="Статус"><span class="badge badge-warning">Очікується</span></td>
+            <td data-label="Дія"><button class="btn btn-sm">Замовити</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       7. АДАПТИВНІ ФОРМИ ТА ЕЛЕМЕНТИ ВВОДУ
+       Сценарії адаптації:
+       - Поля в 2 колонки на широких екранах, 1 колонка на мобільних
+       - Зручні розміри кнопок і полів для сенсорного вводу (touch targets)
+       ========================================== -->
+  <section id="forms" class="section">
+    <h2 class="section-title">5. Адаптивні форми</h2>
+
+    <form class="responsive-form">
+      
+      <!-- Ряд полів 50/50 -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="first-name">Ім'я</label>
+          <input type="text" id="first-name" class="form-input" placeholder="Олександр">
+        </div>
+        <div class="form-group">
+          <label for="last-name">Прізвище</label>
+          <input type="text" id="last-name" class="form-input" placeholder="Шевченко">
+        </div>
+      </div>
+
+      <!-- Поле на всю ширину -->
+      <div class="form-group">
+        <label for="email">Електронна пошта</label>
+        <input type="email" id="email" class="form-input" placeholder="example@mail.com">
+      </div>
+
+      <!-- Ряд 33 / 33 / 33 -->
+      <div class="form-row form-row-3">
+        <div class="form-group">
+          <label for="city">Місто</label>
+          <input type="text" id="city" class="form-input">
+        </div>
+        <div class="form-group">
+          <label for="country">Країна</label>
+          <select id="country" class="form-select">
+            <option>Україна</option>
+            <option>Польща</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="zip">Індекс</label>
+          <input type="text" id="zip" class="form-input">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Повідомлення</label>
+        <textarea id="message" class="form-textarea" rows="4"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Надіслати форму</button>
+    </form>
+  </section>
+
+  <!-- ==========================================
+       8. АДАПТИВНИЙ МЕДІА-КОНТЕНТ (Images / Videos / Aspect Ratio)
+       Сценарії адаптації:
+       - Збереження пропорцій відео (16:9) через `aspect-ratio`
+       - Оптимізовані картинки для різних екранів (`<picture>`)
+       ========================================== -->
+  <section class="section">
+    <h2 class="section-title">6. Медіа та відео (Aspect Ratio)</h2>
+    
+    <div class="media-grid">
+      
+      <!-- Адаптивне відео / iframe -->
+      <div class="video-container">
+        <iframe 
+          src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+          title="YouTube video" 
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- Адаптивне зображення з тегом <picture> -->
+      <div class="picture-container">
+        <picture>
+          <!-- Для екранів від 1024px завантажуємо велике горизонтальне фото -->
+          <source media="(min-width: 1024px)" srcset="https://picsum.photos/1200/500?random=20">
+          <!-- Для планшетів від 600px -->
+          <source media="(min-width: 600px)" srcset="https://picsum.photos/800/600?random=20">
+          <!-- Для мобільних пристроїв квадратне фото -->
+          <img src="https://picsum.photos/400/400?random=20" alt="Адаптивне фото" class="responsive-img">
+        </picture>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       9. АДАПТИВНИЙ ФУТЕР (Footer Layout)
+       Сценарії адаптації:
+       - Перехід від 1 колонки (мобільний) до 4 колонок (десктоп)
+       ========================================== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 class="footer-title">Про компанію</h4>
+        <p class="footer-text">Створюємо сучасні та чутливі веб-інтерфейси для будь-яких пристроїв.</p>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-title">Навігація</h4>
+        <ul class="footer-links">
+          <li><a href="#">Головна</a></li>
+          <li><a href="#">Послуги</a></li>
+          <li><a href="#">Портфоліо</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-title">Ресурси</h4>
+        <ul class="footer-links">
+          <li><a href="#">Блог</a></li>
+          <li><a href="#">Документація</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-title">Соціальні мережі</h4>
+        <div class="social-links">
+          <a href="#" class="social-icon">Twitter</a>
+          <a href="#" class="social-icon">GitHub</a>
+          <a href="#" class="social-icon">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 AdaptiveLab. Усі права захищено.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
